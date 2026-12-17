@@ -2,23 +2,53 @@ import './training';
 import { Component } from '@angular/core';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  companyName: string = 'РумТибет';
-
+  protected companyName: string = 'РумТибет';
+  protected currentDate: Date = new Date();
+  protected counter: number = 0;
+  protected showDate: boolean = true;
+  protected liveText: string = '';
+  protected isLoading: boolean = true;
+  protected location: string = '';
+  protected tourDate: string = '';
+  protected participants: string = '';
+  protected benefits = [
+    {
+      title: 'Опытный гид',
+      icon: '/offer-guide.svg',
+      iconClass: 'guide-icon',
+    },
+    {
+      title: 'Безопасный поход',
+      icon: '/offer-safety.svg',
+      iconClass: 'safety-icon',
+    },
+    {
+      title: 'Лояльные цены',
+      icon: '/offer-price.svg',
+      iconClass: 'price-icon',
+    },
+  ];
   constructor() {
     console.log(this.isPrimaryColor(Color.Red));
     console.log(this.isPrimaryColor(Color.Yellow));
 
     this.saveLastVisit();
     this.saveVisitCount();
-
+    setInterval(() => {
+      this.currentDate = new Date();
+    }, 1000);
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
     const numbers = new Collection<number>([10, 20, 30]);
     const colors = new Collection<string>(['red', 'green', 'blue']);
 
@@ -47,17 +77,29 @@ export class AppComponent {
     console.log(colors.getAll());
   }
 
-  isPrimaryColor(color: Color): boolean {
+  private isPrimaryColor(color: Color): boolean {
     return color === Color.Red || color === Color.Green || color === Color.Blue;
   }
 
-  saveLastVisit(): void {
+  private saveLastVisit(): void {
     const date = new Date().toISOString();
     localStorage.setItem('lastVisit', date);
   }
 
-  saveVisitCount(): void {
+  private saveVisitCount(): void {
     const count = Number(localStorage.getItem('visitCount'));
     localStorage.setItem('visitCount', String(count + 1));
+  }
+
+  protected increment(): void {
+    this.counter++;
+  }
+
+  protected decrement(): void {
+    this.counter--;
+  }
+
+  protected toggleDisplay(): void {
+    this.showDate = !this.showDate;
   }
 }
