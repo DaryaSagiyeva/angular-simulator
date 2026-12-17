@@ -1,54 +1,159 @@
-<header>
-  <div class="header-container">
-    <div class="logo">
-  <img src="logo.svg" alt="Логотип">
-  <span>{{ companyName }}</span>
-</div>
-
-    <nav class="navigation">
-      <a href="#">Главная</a>
-      <a href="#">Про гида</a>
-      <a href="#">Программа тура</a>
-      <a href="#">Стоимость</a>
-      <a href="#">Блог</a>
-      <a href="#">Контакты</a>
-    </nav>
-
-    <button>Консультация</button>
+@if (isLoading) {
+  <div class="loading-screen">
+    <h2>Загрузка...</h2>
   </div>
-</header>
+} @else {
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <img src="logo.svg" alt="Логотип" />
+        <span>{{ companyName }}</span>
+      </div>
 
-<main>
-<section class="hero">
-  <div class="hero-container">
-    <h1>Насладись прогулкой в горах <br> с командой единомышленников</h1>
-    <form class="tour-form">
+      <nav class="navigation">
+        <a href="#">Главная</a>
+        <a href="#">Про гида</a>
+        <a href="#">Программа тура</a>
+        <a href="#">Стоимость</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакты</a>
+      </nav>
 
-  <div class="form-field">
-    <select>
-      <option>Локация для тура</option>
-    </select>
-    <span>выберите из списка</span>
-  </div>
+      <button>Консультация</button>
+      <button (click)="toggleDisplay()">
+        {{ showDate ? 'Показать счётчик' : 'Показать дату' }}
+      </button>
+      @if (showDate) {
+        <span class="current-date">
+          {{ currentDate.toLocaleString('ru-RU') }}
+        </span>
+      }
+    </div>
+  </header>
 
-  <div class="form-field">
-    <input type="text" placeholder="Дата похода"
-       onfocus="this.type='date'">
-    <span>укажите дату</span>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="hero-container">
+        <h1>
+          Насладись прогулкой в горах <br />
+          с командой единомышленников
+        </h1>
+        <form class="tour-form">
+          <div class="form-field">
+            <select [(ngModel)]="location" name="location">
+              <option value="">Локация для тура</option>
+              <option value="Алтай">Алтай</option>
+              <option value="Кавказ">Кавказ</option>
+              <option value="Тибет">Тибет</option>
+            </select>
+            <span>выберите из списка</span>
+          </div>
 
-  <div class="form-field">
-    <select>
-      <option>Участники</option>
-    </select>
-    <span>выберите из списка</span>
-  </div>
+          <div class="form-field">
+            <input
+              type="text"
+              placeholder="Дата похода"
+              onfocus="this.type = 'date'"
+              [(ngModel)]="tourDate"
+              name="tourDate"
+            />
+            <span>укажите дату</span>
+          </div>
 
-  <button type="submit">Найти программу</button>
+          <div class="form-field">
+            <select [(ngModel)]="participants" name="participants">
+              <option value="">Участники</option>
+              <option value="1">1 участник</option>
+              <option value="2">2 участника</option>
+              <option value="3">3 участника</option>
+              <option value="4">4 участника</option>
+            </select>
+            <span>выберите из списка</span>
+          </div>
 
-</form>
-  </div>
-</section>
-</main>
+          <button type="submit" [disabled]="!location || !tourDate || !participants">
+            Найти программу
+          </button>
+        </form>
+      </div>
+    </section>
 
-<footer></footer>
+    <section class="about">
+      <div class="about-container">
+        <div class="about-images">
+          <img class="about-mountain" src="about-mountain.png" alt="Горы" />
+          <img class="about-house" src="about-house.png" alt="Домик в горах" />
+        </div>
+
+        <div class="about-content">
+          <span class="about-subtitle">о нашем походе</span>
+
+          <h2>Исследуйте все горные массивы мира вместе с нами</h2>
+
+          <p>
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+            Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur", и занялся его
+            поисками в классической латинской литературе.
+          </p>
+
+          <button>Программа тура</button>
+        </div>
+      </div>
+    </section>
+    <section class="offer">
+      <div class="offer-container">
+        <div class="offer-content">
+          <span class="offer-subtitle">наше предложение</span>
+          <h2>Лучшие программы для тебя</h2>
+
+          <p>
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+          </p>
+
+          <div class="offer-benefits">
+            @for (benefit of benefits; track benefit.title) {
+              <div class="offer-item">
+                <div class="offer-icon" [class]="benefit.iconClass">
+                  <img [src]="benefit.icon" [alt]="benefit.title" />
+                </div>
+
+                <div class="offer-item-text">
+                  <h3>{{ benefit.title }}</h3>
+                  <p>
+                    Для современного мира базовый вектор развития предполагает независимые способы
+                    реализации соответствующих условий активизации.
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <button>Стоимость программ</button>
+        </div>
+
+        <div class="offer-images">
+          <img src="/offer-lake.png" alt="Горное озеро" />
+          <img src="/offer-hiker.png" alt="Турист в горах" />
+          <img src="/offer-snow.png" alt="Заснеженные горы" />
+          <img src="/offer-valley.png" alt="Горная долина" />
+        </div>
+      </div>
+    </section>
+
+    @if (!showDate) {
+      <section class="counter">
+        <button (click)="decrement()">−</button>
+        <span>{{ counter }}</span>
+        <button (click)="increment()">+</button>
+      </section>
+    }
+    <section class="live-input">
+      <input type="text" [(ngModel)]="liveText" placeholder="Введите текст" />
+      <p>{{ liveText }}</p>
+    </section>
+  </main>
+
+  <footer></footer>
+}
