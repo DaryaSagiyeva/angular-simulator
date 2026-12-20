@@ -96,7 +96,9 @@ export class AppComponent {
   }
 
   protected decrement(): void {
-    this.counter--;
+    if (this.counter > 0) {
+      this.counter--;
+    }
   }
 
   protected toggleDisplay(): void {
